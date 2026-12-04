@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00.000 --> 00:08.000
+This is gitura. Code review for the agent era, right on your desktop.
+
+00:08.000 --> 00:16.000
+Start with a guided review. An agent plans the three PR stack in merge order, with notes and what to check at every stop.
+
+00:16.000 --> 00:23.000
+Record a verdict, ask why, and the answer lands right next to the diff.
+
+00:23.000 --> 00:32.000
+Rather not fix a comment by hand? Run comment hands it to your coding agent, in a local checkout of the PR.
+
+00:32.000 --> 00:37.000
+Its verdict and a proposed fix land in the run panel.
+
+00:37.000 --> 00:45.000
+GitHub lists a stack flat. Switch to Tree, and each PR nests under the one it builds on.
+
+00:45.000 --> 00:50.000
+In Files, hide the test files, then review from the keyboard.
+
+00:50.000 --> 01:00.000
+N walks every change, and on into the next file. Connectors map each block, and changed words light up. V marks it viewed, and moves on.
+
+01:00.000 --> 01:05.000
+When a thread goes outdated, see the code as it is now.
+
+01:05.000 --> 01:12.000
+Bump a submodule, and the files it changes are listed right there, ready to review.
+
+01:12.000 --> 01:21.000
+And review your own work before you push: pick a checkout, and its uncommitted changes open like a PR.
+
+01:21.000 --> 01:28.000
+Bots getting noisy? Add them to Ignored commenters, and their comments are gone.
+
+01:28.000 --> 01:37.000
+gitura is free and open source, under the AGPL. Get it on GitHub.
