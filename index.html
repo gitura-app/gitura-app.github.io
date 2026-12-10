@@ -101,6 +101,8 @@ a { color: inherit; }
 .wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 .skip { position: absolute; left: var(--gutter); top: -100px; background: var(--primary); color: var(--primary-fg); padding: 8px 14px; border-radius: 8px; z-index: 10; text-decoration: none; font-weight: 600; }
 .skip:focus { top: 12px; }
+/* A gitura server serves this page to guests with data-server on <html>. */
+html:not([data-server]) .server-only, html[data-server] .desktop-only { display: none; }
 code, kbd, .mono { font-family: var(--mono); }
 kbd {
   display: inline-block; min-width: 1.6em; padding: 0 0.4em; font-size: 0.82em; line-height: 1.55;
@@ -290,7 +292,8 @@ footer .fine { color: var(--faint); font-size: 13px; margin: 0; }
     </a>
     <nav aria-label="Sections">
       <a href="#features">Features</a>
-      <a href="#install">Install</a>
+      <a class="desktop-only" href="#install">Install</a>
+      <a class="server-only" href="/auth/github/redirect">Sign In</a>
       <a href="#creators">For Creators</a>
       <a href="https://github.com/gitura-app/gitura">GitHub</a>
     </nav>
@@ -305,7 +308,8 @@ footer .fine { color: var(--faint); font-size: 13px; margin: 0; }
       <h1 class="rise">Code review for <em>the agent era</em></h1>
       <p class="sub rise">A desktop app for GitHub pull requests, where your coding agent can plan the review and act on comments.</p>
       <div class="actions rise">
-        <a class="btn btn-primary" href="https://github.com/gitura-app/gitura/releases/latest">
+        <a class="btn btn-primary server-only" href="/auth/github/redirect">Sign In With GitHub</a>
+        <a class="btn btn-primary desktop-only" href="https://github.com/gitura-app/gitura/releases/latest">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
           Download
         </a>
@@ -467,7 +471,21 @@ footer .fine { color: var(--faint); font-size: 13px; margin: 0; }
     </div>
   </section>
 
-  <section id="install" aria-labelledby="install-title">
+  <section id="sign-in" class="server-only" aria-labelledby="sign-in-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Sign in</span>
+        <h2 id="sign-in-title">Review in Your Browser</h2>
+        <p>This server runs gitura in the browser. You sign in through the gitura GitHub App, which reaches only the repositories you install it on.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="/auth/github/redirect">Sign In With GitHub</a>
+        <a class="btn btn-ghost" href="https://gitura-app.github.io/#install">Get the Desktop App</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="desktop-only" aria-labelledby="install-title">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Install</span>
