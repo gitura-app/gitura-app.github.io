@@ -305,9 +305,9 @@ footer .fine { color: var(--faint); font-size: 13px; margin: 0; }
   <div class="hero">
     <div class="wrap">
       <img class="hero-mark rise" src="media/brand/gitura-mark.svg" alt="gitura logo" width="72" height="72">
-      <div class="rise"><span class="eyebrow">Free and open source · Desktop</span></div>
+      <div class="rise"><span class="eyebrow">Free and open source · <span class="desktop-only">Desktop</span><span class="server-only">In your browser</span></span></div>
       <h1 class="rise">Code review for <em>the agent era</em></h1>
-      <p class="sub rise">A desktop app for GitHub pull requests, where your coding agent can plan the review and act on comments.</p>
+      <p class="sub rise"><span class="desktop-only">A desktop app</span><span class="server-only">A web app</span> for GitHub pull requests, where your coding agent can plan the review and act on comments.</p>
       <div class="actions rise">
         <a class="btn btn-primary server-only" href="/auth/github/redirect">Sign In With GitHub</a>
         <a class="btn btn-primary desktop-only" href="https://github.com/gitura-app/gitura/releases/latest">
@@ -319,7 +319,7 @@ footer .fine { color: var(--faint); font-size: 13px; margin: 0; }
           View on GitHub
         </a>
       </div>
-      <p class="meta rise">Linux · macOS · Windows · AGPL-3.0</p>
+      <p class="meta rise"><span class="desktop-only">Linux · macOS · Windows</span><span class="server-only">Any modern browser</span> · AGPL-3.0</p>
 
       <figure class="demo rise">
         <div class="frame">
