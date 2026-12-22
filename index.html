@@ -195,6 +195,9 @@ h3 { margin: 0; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.15; font-wei
 .clip { margin: 0; }
 .clip .frame { position: relative; }
 .clip video { width: 100%; height: auto; aspect-ratio: 1440 / 900; }
+.clip.portrait .frame { width: fit-content; margin-inline: auto; }
+.clip.portrait video { width: auto; height: min(640px, 80vh); aspect-ratio: 584 / 1264; }
+.clip.portrait figcaption { text-align: center; }
 .clip figcaption { margin-top: 12px; font-size: 14px; color: var(--faint); }
 .toggle {
   position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px;
@@ -323,13 +326,13 @@ footer .fine { color: var(--faint); font-size: 13px; margin: 0; }
 
       <figure class="demo rise">
         <div class="frame">
-          <video controls preload="metadata" playsinline poster="media/demo-poster.jpg" width="1440" height="900" aria-label="gitura demo, 1 minute 37 seconds, with voice-over and music">
+          <video controls preload="metadata" playsinline poster="media/demo-poster.jpg" width="1440" height="900" aria-label="gitura demo, 2 minutes 13 seconds, with voice-over and music">
             <source src="media/gitura-Demo.mp4" type="video/mp4">
             <track kind="captions" src="media/gitura-Demo.en.vtt" srclang="en" label="English">
             <a href="media/gitura-Demo.mp4">Download the demo video (MP4)</a>
           </video>
         </div>
-        <figcaption>The 97-second tour: guided review, Run comment, stacks, keyboard review, outdated threads, submodules, local changes and ignored commenters.</figcaption>
+        <figcaption>The two-minute tour: guided review, stacks, keyboard review, outdated threads, submodules, ignored commenters, design grills and the inbox.</figcaption>
       </figure>
     </div>
   </div>
@@ -338,7 +341,7 @@ footer .fine { color: var(--faint); font-size: 13px; margin: 0; }
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">What you can do</span>
-        <h2 id="features-title">Nine Things the Review Page on github.com Doesn’t Do</h2>
+        <h2 id="features-title">Fifteen Things to Try in Your Next Review</h2>
         <p>gitura signs in with your GitHub account, so comments, replies, reviews and viewed marks go straight back to your pull requests.</p>
       </div>
 
@@ -360,6 +363,34 @@ footer .fine { color: var(--faint); font-size: 13px; margin: 0; }
         <li class="feature">
           <div class="copy">
             <div class="idx"><b>02</b> Agent</div>
+            <h3>Let an Agent Grill You on a Design</h3>
+            <p>Before anyone builds it, your agent asks about the design in rounds of questions. Each comes with lettered options, their trade-offs and the agent’s recommendation. Answer in any order, send your answers in batches, and <strong>Finish grill</strong> has the agent write the design doc.</p>
+          </div>
+          <figure class="clip">
+            <div class="frame">
+              <video autoplay muted loop playsinline preload="auto" width="1440" height="900" src="media/clips/gitura-Clip-DesignGrill-small.mp4" aria-label="Clip: answering three design grill questions, sending them, then Finish grill and the written design doc"></video>
+            </div>
+            <figcaption>Three questions answered and sent, then <strong>Finish grill</strong> and the design doc.</figcaption>
+          </figure>
+        </li>
+
+        <li class="feature">
+          <div class="copy">
+            <div class="idx"><b>03</b> Agent</div>
+            <h3>Answer Agents That Run Without You</h3>
+            <p>A scheduled or unattended agent posts the decision it needs to your <strong>Inbox</strong>, with the context and buttons to answer. One click sends your answer back, and the agent carries on.</p>
+          </div>
+          <figure class="clip">
+            <div class="frame">
+              <video autoplay muted loop playsinline preload="auto" width="1440" height="900" src="media/clips/gitura-Clip-Inbox-small.mp4" aria-label="Clip: an inbox item asking whether to ship the offline trips stack, answered with Merge all three"></video>
+            </div>
+            <figcaption>An agent asks whether to ship the stack, and <strong>Merge all three</strong> answers it.</figcaption>
+          </figure>
+        </li>
+
+        <li class="feature">
+          <div class="copy">
+            <div class="idx"><b>04</b> Agent</div>
             <h3>Hand a Comment to Your Agent</h3>
             <p><strong>Run comment</strong> sends a review comment to a command you set in Settings, such as Claude Code. It runs in a local checkout of the PR, and its output and proposed fix appear in <strong>Run History</strong>.</p>
           </div>
@@ -373,7 +404,7 @@ footer .fine { color: var(--faint); font-size: 13px; margin: 0; }
 
         <li class="feature">
           <div class="copy">
-            <div class="idx"><b>03</b> Stacks</div>
+            <div class="idx"><b>05</b> Stacks</div>
             <h3>See a Stack as a Tree</h3>
             <p>Switch the pull request list to <strong>Tree</strong>, and each PR nests under the PR whose branch it’s based on. A stack reads top to bottom, in the order it merges.</p>
           </div>
@@ -387,7 +418,7 @@ footer .fine { color: var(--faint); font-size: 13px; margin: 0; }
 
         <li class="feature">
           <div class="copy">
-            <div class="idx"><b>04</b> Conversation</div>
+            <div class="idx"><b>06</b> Conversation</div>
             <h3>Every Thread, One at a Time</h3>
             <p><strong>Conversation</strong> shows review comments one thread at a time, each with its diff hunk and replies. Filter to <strong>Unresolved</strong> or <strong>All</strong>, and press <kbd>p</kbd> and <kbd>n</kbd> to step between threads.</p>
           </div>
@@ -401,7 +432,7 @@ footer .fine { color: var(--faint); font-size: 13px; margin: 0; }
 
         <li class="feature">
           <div class="copy">
-            <div class="idx"><b>05</b> Keyboard</div>
+            <div class="idx"><b>07</b> Keyboard</div>
             <h3>Review from the Keyboard</h3>
             <p>Press <kbd>n</kbd> for the next change, on into the next file, and <kbd>v</kbd> to mark a file viewed. Viewed marks sync with GitHub, and <strong>Hide test files</strong> takes tests out of the list.</p>
           </div>
@@ -415,7 +446,7 @@ footer .fine { color: var(--faint); font-size: 13px; margin: 0; }
 
         <li class="feature">
           <div class="copy">
-            <div class="idx"><b>06</b> Outdated threads</div>
+            <div class="idx"><b>08</b> Outdated threads</div>
             <h3>Outdated Threads, Current Code</h3>
             <p>When the code under a thread changes, <strong>Show current code</strong> shows the lines as they are now at the PR head. <strong>Show original diff</strong> switches back to the hunk the comment was left on.</p>
           </div>
@@ -429,7 +460,21 @@ footer .fine { color: var(--faint); font-size: 13px; margin: 0; }
 
         <li class="feature">
           <div class="copy">
-            <div class="idx"><b>07</b> Submodules</div>
+            <div class="idx"><b>09</b> Resolved threads</div>
+            <h3>Resolved Threads Fold Away</h3>
+            <p>Comments on lines outside the diff sit in a strip above the file. Once every thread in it is resolved, the strip collapses.</p>
+          </div>
+          <figure class="clip">
+            <div class="frame">
+              <video autoplay muted loop playsinline preload="auto" width="1440" height="900" src="media/clips/gitura-Clip-CollapseResolved-small.mp4" aria-label="Clip: resolving an outdated thread outside the diff, then its strip of comments collapsing"></video>
+            </div>
+            <figcaption>Resolving the last thread outside the diff folds its strip away.</figcaption>
+          </figure>
+        </li>
+
+        <li class="feature">
+          <div class="copy">
+            <div class="idx"><b>10</b> Submodules</div>
             <h3>See Inside a Submodule Bump</h3>
             <p>A bumped submodule’s changed files appear in <strong>Files</strong> under a group of their own, with the commit range. gitura warns you when a bump moves backwards.</p>
           </div>
@@ -443,7 +488,21 @@ footer .fine { color: var(--faint); font-size: 13px; margin: 0; }
 
         <li class="feature">
           <div class="copy">
-            <div class="idx"><b>08</b> Local changes</div>
+            <div class="idx"><b>11</b> Merge conflicts</div>
+            <h3>See Conflicts Before You Merge</h3>
+            <p>When a branch conflicts with its base, the <strong>Merge</strong> button turns into a <strong>Conflicts</strong> warning. Its merge options stay off, and <strong>Resolve on GitHub</strong> opens the conflicts.</p>
+          </div>
+          <figure class="clip">
+            <div class="frame">
+              <video autoplay muted loop playsinline preload="auto" width="1440" height="900" src="media/clips/gitura-Clip-MergeConflicts-small.mp4" aria-label="Clip: the Merge button showing Conflicts on a conflicting pull request, and its menu"></video>
+            </div>
+            <figcaption>A stacked PR that conflicts with its base, and the <strong>Conflicts</strong> menu.</figcaption>
+          </figure>
+        </li>
+
+        <li class="feature">
+          <div class="copy">
+            <div class="idx"><b>12</b> Local changes</div>
             <h3>Review Before You Push</h3>
             <p>Pick a checkout with <strong>Review local changes…</strong>, and its uncommitted changes open like a pull request, with the same diff view and keys.</p>
           </div>
@@ -457,7 +516,7 @@ footer .fine { color: var(--faint); font-size: 13px; margin: 0; }
 
         <li class="feature">
           <div class="copy">
-            <div class="idx"><b>09</b> Ignored commenters</div>
+            <div class="idx"><b>13</b> Ignored commenters</div>
             <h3>Mute the Bots</h3>
             <p>Add <code>github-actions[bot]</code>, or any account, to <strong>Ignored commenters</strong> in Settings. Its comments stop showing on your pull requests.</p>
           </div>
@@ -466,6 +525,34 @@ footer .fine { color: var(--faint); font-size: 13px; margin: 0; }
               <video autoplay muted loop playsinline preload="auto" width="1440" height="900" src="media/clips/gitura-Clip-IgnoredCommenters-small.mp4" aria-label="Clip: adding a bot to Ignored commenters, then its coverage comment is gone from Overview"></video>
             </div>
             <figcaption>A coverage bot added to Ignored commenters, and gone from Overview.</figcaption>
+          </figure>
+        </li>
+
+        <li class="feature">
+          <div class="copy">
+            <div class="idx"><b>14</b> Pull request list</div>
+            <h3>Hide What You Won’t Review</h3>
+            <p>Ignore a pull request, or its whole repository, from its row in the list. <strong>Undo</strong> brings it back, and so does Settings → <strong>Pull request list</strong>.</p>
+          </div>
+          <figure class="clip">
+            <div class="frame">
+              <video autoplay muted loop playsinline preload="auto" width="1440" height="900" src="media/clips/gitura-Clip-IgnorePR-small.mp4" aria-label="Clip: ignoring a pull request from its row in the list, then Undo bringing it back"></video>
+            </div>
+            <figcaption><strong>Ignore this pull request</strong>, then <strong>Undo</strong>.</figcaption>
+          </figure>
+        </li>
+
+        <li class="feature">
+          <div class="copy">
+            <div class="idx"><b>15</b> Phone</div>
+            <h3>Review from Your Phone</h3>
+            <p>Host gitura as a server, and it runs in a browser tab. On a phone, the tab shows one pane at a time with a tab bar at the bottom, and you can install it as an app.</p>
+          </div>
+          <figure class="clip portrait">
+            <div class="frame">
+              <video autoplay muted loop playsinline preload="auto" width="584" height="1264" src="media/clips/gitura-Clip-Phone-small.mp4" aria-label="Clip: on a phone, opening a pull request, its file list and a diff, then going back"></video>
+            </div>
+            <figcaption>A pull request on a phone: its files, a diff, and back to the list.</figcaption>
           </figure>
         </li>
       </ol>
@@ -535,7 +622,7 @@ footer .fine { color: var(--faint); font-size: 13px; margin: 0; }
           <span class="eyebrow">For creators</span>
           <h2 id="creators-title">Making a Video About gitura?</h2>
           <p>The demo, the clips and the brand assets are free to use in your video, stream or article. You don’t need to ask.</p>
-          <p class="credit">If you publish the demo with its soundtrack, credit the music: “Easy Lemon” by Kevin MacLeod (incompetech.com), CC BY 4.0.</p>
+          <p class="credit">If you publish the demo with its soundtrack, credit the music: “Technology Upbeat” by The_Mountain (pixabay.com), under the Pixabay Content License.</p>
         </div>
 
         <div class="kit">
@@ -548,17 +635,23 @@ footer .fine { color: var(--faint); font-size: 13px; margin: 0; }
               </a>
               <a class="btn btn-ghost" href="media/gitura-Demo.en.vtt" download>Captions (VTT)</a>
             </div>
-            <p class="meta demo-meta">MP4 · 1:37 · 1440 × 900 · voice and music · 8.2 MB</p>
+            <p class="meta demo-meta">MP4 · 2:13 · 1440 × 900 · voice and music · 11.7 MB</p>
             <ul class="dl" aria-label="Feature clips">
-              <li><span class="name">Guided Review<small>17 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-GuidedReview-small.mp4" download>MP4</a><span class="size">1.1 MB</span><a href="media/clips/gitura-Clip-GuidedReview.gif" download>GIF</a><span class="size">8.7 MB</span></span></li>
+              <li><span class="name">Guided Review<small>20 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-GuidedReview-small.mp4" download>MP4</a><span class="size">1.1 MB</span><a href="media/clips/gitura-Clip-GuidedReview.gif" download>GIF</a><span class="size">6.0 MB</span></span></li>
+              <li><span class="name">Design Grill<small>20 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-DesignGrill-small.mp4" download>MP4</a><span class="size">1.2 MB</span><a href="media/clips/gitura-Clip-DesignGrill.gif" download>GIF</a><span class="size">6.9 MB</span></span></li>
+              <li><span class="name">Inbox<small>11 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-Inbox-small.mp4" download>MP4</a><span class="size">0.2 MB</span><a href="media/clips/gitura-Clip-Inbox.gif" download>GIF</a><span class="size">0.9 MB</span></span></li>
               <li><span class="name">Run Comment<small>19 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-RunComment-small.mp4" download>MP4</a><span class="size">0.7 MB</span><a href="media/clips/gitura-Clip-RunComment.gif" download>GIF</a><span class="size">5.3 MB</span></span></li>
-              <li><span class="name">Stack Tree<small>12 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-StackTree-small.mp4" download>MP4</a><span class="size">0.3 MB</span><a href="media/clips/gitura-Clip-StackTree.gif" download>GIF</a><span class="size">1.7 MB</span></span></li>
-              <li><span class="name">Conversation<small>16 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-Conversation-small.mp4" download>MP4</a><span class="size">0.7 MB</span><a href="media/clips/gitura-Clip-Conversation.gif" download>GIF</a><span class="size">4.6 MB</span></span></li>
-              <li><span class="name">Keyboard Review<small>17 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-Keyboard-small.mp4" download>MP4</a><span class="size">0.8 MB</span><a href="media/clips/gitura-Clip-Keyboard.gif" download>GIF</a><span class="size">5.0 MB</span></span></li>
-              <li><span class="name">Outdated Thread<small>13 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-OutdatedThread-small.mp4" download>MP4</a><span class="size">0.6 MB</span><a href="media/clips/gitura-Clip-OutdatedThread.gif" download>GIF</a><span class="size">3.2 MB</span></span></li>
-              <li><span class="name">Submodule Bump<small>11 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-Submodule-small.mp4" download>MP4</a><span class="size">0.4 MB</span><a href="media/clips/gitura-Clip-Submodule.gif" download>GIF</a><span class="size">2.3 MB</span></span></li>
+              <li><span class="name">Stack Tree<small>12 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-StackTree-small.mp4" download>MP4</a><span class="size">0.9 MB</span><a href="media/clips/gitura-Clip-StackTree.gif" download>GIF</a><span class="size">3.6 MB</span></span></li>
+              <li><span class="name">Conversation<small>15 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-Conversation-small.mp4" download>MP4</a><span class="size">0.7 MB</span><a href="media/clips/gitura-Clip-Conversation.gif" download>GIF</a><span class="size">3.6 MB</span></span></li>
+              <li><span class="name">Keyboard Review<small>17 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-Keyboard-small.mp4" download>MP4</a><span class="size">0.9 MB</span><a href="media/clips/gitura-Clip-Keyboard.gif" download>GIF</a><span class="size">4.1 MB</span></span></li>
+              <li><span class="name">Outdated Thread<small>14 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-OutdatedThread-small.mp4" download>MP4</a><span class="size">0.6 MB</span><a href="media/clips/gitura-Clip-OutdatedThread.gif" download>GIF</a><span class="size">3.3 MB</span></span></li>
+              <li><span class="name">Resolved Threads<small>12 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-CollapseResolved-small.mp4" download>MP4</a><span class="size">0.5 MB</span><a href="media/clips/gitura-Clip-CollapseResolved.gif" download>GIF</a><span class="size">2.8 MB</span></span></li>
+              <li><span class="name">Submodule Bump<small>10 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-Submodule-small.mp4" download>MP4</a><span class="size">0.7 MB</span><a href="media/clips/gitura-Clip-Submodule.gif" download>GIF</a><span class="size">3.7 MB</span></span></li>
+              <li><span class="name">Merge Conflicts<small>13 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-MergeConflicts-small.mp4" download>MP4</a><span class="size">0.6 MB</span><a href="media/clips/gitura-Clip-MergeConflicts.gif" download>GIF</a><span class="size">2.9 MB</span></span></li>
               <li><span class="name">Local Changes<small>12 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-LocalChanges-small.mp4" download>MP4</a><span class="size">0.6 MB</span><a href="media/clips/gitura-Clip-LocalChanges.gif" download>GIF</a><span class="size">2.9 MB</span></span></li>
-              <li><span class="name">Ignored Commenters<small>18 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-IgnoredCommenters-small.mp4" download>MP4</a><span class="size">0.6 MB</span><a href="media/clips/gitura-Clip-IgnoredCommenters.gif" download>GIF</a><span class="size">3.4 MB</span></span></li>
+              <li><span class="name">Ignored Commenters<small>19 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-IgnoredCommenters-small.mp4" download>MP4</a><span class="size">0.5 MB</span><a href="media/clips/gitura-Clip-IgnoredCommenters.gif" download>GIF</a><span class="size">3.0 MB</span></span></li>
+              <li><span class="name">Ignore a Pull Request<small>12 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-IgnorePR-small.mp4" download>MP4</a><span class="size">0.4 MB</span><a href="media/clips/gitura-Clip-IgnorePR.gif" download>GIF</a><span class="size">2.0 MB</span></span></li>
+              <li><span class="name">Phone<small>18 s · silent</small></span><span class="links"><a href="media/clips/gitura-Clip-Phone-small.mp4" download>MP4</a><span class="size">0.7 MB</span><a href="media/clips/gitura-Clip-Phone.gif" download>GIF</a><span class="size">3.1 MB</span></span></li>
             </ul>
           </div>
           <div>
